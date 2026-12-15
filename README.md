@@ -11,7 +11,6 @@ A collection of robotics and computer vision modules covering coordinate transfo
   - [2. Camera Calibration Matrix](#2-camera-calibration-matrix)
   - [3. Path Planning (D* Lite & Firefly Algorithm)](#3-path-planning-d-lite--firefly-algorithm)
   - [4. Object Recognition System](#4-object-recognition-system)
-- [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [How to Run](#how-to-run)
@@ -46,8 +45,7 @@ Implemented in [`Path_Planning.ipynb`](Path_Planning.ipynb).
 
 Compares deterministic incremental graph search against a nature-inspired metaheuristic on a `20 x 20` 4-connected grid with static wall obstacles (`START = (1, 1)`, `GOAL = (18, 18)`):
 - **D* Lite (`DStarLite`)**: Computes an optimal shortest path using $g$-values, $rhs$-values, a versioned priority queue, and Manhattan distance heuristic.
-- **Firefly Algorithm (`firefly_algorithm`)**: Evolves a population of valid paths (`population=40`, `iterations=150`) minimizing a fitness function combining path length and turn penalty:
-  $$\text{fitness} = \text{path\_length} + 0.3 \times \text{count\_turns}$$
+- **Firefly Algorithm (`firefly_algorithm`)**: Evolves a population of valid paths (`population=40`, `iterations=150`) minimizing a fitness function combining path length and turn penalty.
   Includes multiple candidate-generation strategies explored in the notebook (randomized A*, randomized DFS, and goal-biased random walk) alongside waypoint crossover and segment mutation.
 - **Evaluation Metrics**: Benchmarks both algorithms over 10 trials on success rate, average execution time, average path length, average number of turns, and collision-free path count.
 
@@ -70,25 +68,6 @@ A Python and OpenCV pipeline that performs camera calibration, lens distortion c
 4. **Object Localization & Reporting (`save_results`)**:
    - Marks an object as `OBJECT RECOGNIZED` when `good_matches >= 15` and `inlier_count >= 8`, projecting the reference bounding box onto the query image.
    - Compares detection metrics **before and after undistortion** and writes a summary table to `output/observation_table.csv`.
-
----
-
-## Project Structure
-
-```text
-Intro-To-Robotics/
-├── Camera_Calibration.ipynb          # 3D-to-2D projection & RMSE localization notebook
-├── Path_Planning.ipynb               # D* Lite vs. Firefly Algorithm path planning notebook
-├── object_recognition/
-│   ├── object_recognition.py         # OpenCV camera calibration & SIFT object recognition
-│   ├── reference.jpg                 # Reference object image
-│   ├── calibration_images/           # Chessboard images for camera calibration
-│   ├── query_images/                 # Query images (query_image1.jpg .. query_image4.jpg)
-│   └── output/                       # Generated calibration data, result images, and CSV
-│       └── observation_table.csv     # Before/after undistortion matching metrics
-├── .gitignore                        # Ignores generated *.npz calibration files
-└── README.md                         # Project documentation
-```
 
 ---
 
