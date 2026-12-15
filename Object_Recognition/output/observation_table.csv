@@ -1,0 +1,5 @@
+Query image,Reference keypoints,Query keypoints before,Good matches before,RANSAC inliers before,Result before,Query keypoints after,Good matches after,RANSAC inliers after,Result after
+query_image1,2125,624,145,128,RECOGNIZED,665,142,128,RECOGNIZED
+query_image2,2125,1044,154,133,RECOGNIZED,1404,153,119,RECOGNIZED
+query_image3,2125,2276,101,65,RECOGNIZED,1926,92,65,RECOGNIZED
+query_image4,2125,143,13,5,NOT RECOGNIZED,200,13,5,NOT RECOGNIZED
